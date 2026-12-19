@@ -9,6 +9,9 @@ permalink: /about/
   <p>Programmer of 7+ years. i enjoy reverse engineering and mostly chillin'. I know C++, C#, LuaU, and Python.</p>
 </div>
 
-### Elsewhere
-
-[GitHub](https://github.com/flarglefingler) · [YouTube](https://www.youtube.com/@caoqt) · Discord: `flarglefingler`
+<h2 class="contact-title">Elsewhere</h2>
+<ul class="contacts">
+  <li><a href="https://github.com/flarglefingler">GitHub <span aria-hidden="true">↗</span></a></li>
+  <li><a href="https://www.youtube.com/@caoqt">YouTube <span aria-hidden="true">↗</span></a></li>
+  <li>Discord <code>flarglefingler</code></li>
+</ul>

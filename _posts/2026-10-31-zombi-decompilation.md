@@ -1,10 +1,10 @@
 ---
 layout: post
 title: decompiling ZombiU
-description: we decomp'ing babiessss
+description: "we decompin baby"
 tags: zombi zombiu reverse-engineering
-thumbnail: /images/zombiucover.jpg
-thumbnail_alt: ZombiU cover art
+thumbnail: /images/zombiu-concept-art.jpg
+thumbnail_alt: A deserted London alley in ZombiU
 ---
 
 ZombiU was developed by Ubisoft Montpellier and released as a Wii U launch title in 2012. You play as a survivor dropped into a zombie-infested London. You have to scavenge, loot, and survive while a mysterious voice known only as the Prepper guides you. More than once, you try to escape the whole hellhole for good.

@@ -1,0 +1,100 @@
+* { box-sizing: border-box; }
+html { background: #090808; color: #f9f7f2; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: 72px 0 48px;
+  background:
+    radial-gradient(ellipse at 40% 44%, transparent 23%, #08060666 64%, #050404f5 100%),
+    linear-gradient(90deg, #07050942 20%, #09070766 43%, #0a0707cf 68%, #09070799),
+    url(tower-beach.webp) 46% center / cover no-repeat;
+}
+a { text-decoration: none; color: inherit; }
+a:focus-visible { outline: 3px solid #ff7868; outline-offset: 5px; }
+.back { position: absolute; left: 4vw; top: 26px; font-weight: 600; font-size: 15px; display: flex; gap: 10px; align-items: center; text-shadow: 0 1px 5px black; }
+.back span { font-size: 22px; }
+.back:hover { text-decoration: underline; }
+main { width: min(42%, 480px); margin-left: auto; margin-right: calc(25% - min(21%, 240px)); text-align: center; }
+h1 { margin: 0 0 36px; font: bold 22px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .16em; text-shadow: 0 1px 6px black; }
+h1 img { display: block; width: 116%; margin: -6% -8% -5%; }
+.downloads { display: flex; gap: 14px; }
+.downloads a {
+  flex: 1;
+  padding: 15px 19px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background: #f7f5f0;
+  color: #171414;
+  border-radius: 4px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.2;
+  box-shadow: 0 3px 14px #0004;
+}
+.downloads a:hover { background: #fff; box-shadow: inset 0 -4px #d33121; }
+svg { width: 27px; }
+svg:last-child { width: 18px; margin-left: auto; }
+small { display: block; font-size: 12px; font-weight: 500; }
+.build { margin: 21px 0 10px; font: 14px ui-monospace, Menlo, monospace; color: #dad5d2; }
+.build strong { color: white; }
+.note { font-size: 13px; color: #d5d1cd; margin: 0; }
+section { margin-top: 46px; text-align: left; }
+h2 { display: flex; align-items: center; gap: 15px; font-size: 14px; text-transform: uppercase; letter-spacing: .16em; margin: 0; }
+h2::after { content: ""; flex: 1; height: 1px; background: #ffffff47; }
+section p { margin: 16px 0 0; font-size: 15px; }
+b { margin-right: 16px; color: #ff8070; font-family: ui-monospace, Menlo, monospace; }
+@media (max-width: 1000px) {
+  main { width: min(48%, 460px); margin-right: 4%; }
+  .downloads a { padding: 14px 12px; gap: 10px; font-size: 18px; }
+}
+@media (max-width: 760px) {
+  body {
+    padding: 0 0 42px;
+    align-items: end;
+    background: linear-gradient(#08060755, transparent 16%, #090808 100%) top / 100% 48vh no-repeat,
+                url(tower-beach.webp) 41% top / auto 48vh no-repeat;
+  }
+  .back { left: 22px; top: 14px; }
+  main { margin: 26vh auto 0; width: min(84%, 450px); }
+  h1 { font-size: 18px; margin-bottom: 26px; }
+  section { margin-top: 32px; }
+  .downloads { gap: 10px; }
+  svg:last-child { display: none; }
+  .downloads a { justify-content: center; }
+  .build { font-size: 12px; }
+}
+@media (max-width: 365px) {
+  .downloads { flex-direction: column; }
+  .downloads span { width: 90px; }
+}
+@media (max-width: 760px) and (min-aspect-ratio: 4/5) {
+  body { background-size: 100% 56vw, 100% auto; }
+  main { margin-top: 32vw; max-width: 410px; }
+}
+
+button { cursor: pointer; border: 0; background: none; font: inherit; padding: 0; color: inherit; }
+.view { color: #fff; text-decoration: underline; text-underline-offset: 4px; font-weight: 550; padding-block: 8px; }
+.view:hover { text-decoration-thickness: 2px; }
+dialog {
+  width: min(420px, 88vw);
+  padding: 0 28px 32px;
+  border: 1px solid #ffffff38;
+  border-radius: 8px;
+  color: #faf8f4;
+  background: #181617;
+  box-shadow: 0 20px 90px #000b;
+}
+dialog::backdrop { background: #050405b8; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+dialog h3 { text-align: center; margin: 0; padding: 21px 0; border-bottom: 1px solid #ffffff30; font: bold 21px ui-monospace, Menlo, monospace; }
+dialog p { font-size: 17px; margin-top: 24px; }
+dialog button { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; font-size: 26px; border-radius: 4px; }
+dialog button:hover { background: #ffffff14; }
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] { animation: appear .18s ease-out; }
+  @keyframes appear { from { transform: translateY(6px) scale(.98); } }
+}
