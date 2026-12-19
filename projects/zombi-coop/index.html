@@ -2,6 +2,11 @@
 title: ZOMBI Co-op
 excerpt: Play the ZOMBI campaign with up to four players. Download the co-op mod for Windows or macOS.
 build: "E71DC3E9AF39EFA3"
+releases:
+  - version: "1.0.1"
+    notes: "Ubisoft Connect has been tested and works so u dont need the steam version :p"
+  - version: "1.0.0"
+    notes: "Initial release"
 ---
 <!doctype html>
 <html lang="en">
@@ -19,7 +24,7 @@ build: "E71DC3E9AF39EFA3"
     <div class="downloads">
       {% assign systems = "Windows,macOS" | split: "," %}
       {% for system in systems %}
-      <a href="downloads/ZOMBI-coop-{{ page.build }}-{{ system }}.zip" download>
+      <a href="downloads/ZOMBI-coop-{{ page.releases.first.version }}-{{ page.build }}-{{ system }}.zip" download>
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
           {% if system == "Windows" %}
           <path d="M1 4l9-1.3v8.6H1zm10.5-1.5L23 1v10.3H11.5zM1 12.7h9v8.6L1 20zm10.5 0H23V23l-11.5-1.5z"/>
@@ -33,15 +38,17 @@ build: "E71DC3E9AF39EFA3"
       {% endfor %}
     </div>
     <p class="build">current build: <strong>{{ page.build }}</strong></p>
-    <p class="note">Requires the Steam version of ZOMBI. Setup instructions are in the ZIP.</p>
+    <p class="note">Requires the PC release of the game (Ubisoft Connect / Steam). Setup instructions are in the ZIP.</p>
     <section>
       <h2>Changelog</h2>
-      <p><b>1.0.0</b> <button class="view" aria-haspopup="dialog" aria-controls="release-1">View changelog</button></p>
-      <dialog id="release-1" aria-labelledby="release-title">
+      {% for release in page.releases %}
+      <p><b>{{ release.version }}</b> <button class="view" aria-haspopup="dialog" aria-controls="release-{{ forloop.index }}">View changelog</button></p>
+      <dialog id="release-{{ forloop.index }}" aria-labelledby="release-title-{{ forloop.index }}">
         <form method="dialog"><button aria-label="Close changelog" autofocus>×</button></form>
-        <h3 id="release-title">1.0.0</h3>
-        <p>Initial release</p>
+        <h3 id="release-title-{{ forloop.index }}">{{ release.version }}</h3>
+        <p>{{ release.notes | escape }}</p>
       </dialog>
+      {% endfor %}
     </section>
   </main>
   <script>
