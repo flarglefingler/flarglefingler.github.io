@@ -1,8 +1,14 @@
 ---
 title: ZOMBI Co-op
 excerpt: Play the ZOMBI campaign with up to four players. Download the co-op mod for Windows or macOS.
-build: "E71DC3E9AF39EFA3"
+build: "2AA955ABE36BB3B9"
 releases:
+  - version: "1.0.2"
+    notes: |-
+      • Fixed co-op characters and gear carrying over into single-player.
+      • Fixed players briefly appearing in the wrong spot when joining or teleporting.
+      • Cut down on unnecessary network updates in co-op.
+      • Stopped co-op features from running in the background during solo play.
   - version: "1.0.1"
     notes: "Ubisoft Connect has been tested and works so u dont need the steam version :p"
   - version: "1.0.0"
@@ -46,7 +52,7 @@ releases:
       <dialog id="release-{{ forloop.index }}" aria-labelledby="release-title-{{ forloop.index }}">
         <form method="dialog"><button aria-label="Close changelog" autofocus>×</button></form>
         <h3 id="release-title-{{ forloop.index }}">{{ release.version }}</h3>
-        <p>{{ release.notes | escape }}</p>
+        <p>{{ release.notes | escape | newline_to_br }}</p>
       </dialog>
       {% endfor %}
     </section>
