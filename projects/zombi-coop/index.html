@@ -4,6 +4,7 @@ excerpt: Play the ZOMBI campaign with up to four players. Download the co-op mod
 build: "2AA955ABE36BB3B9"
 releases:
   - version: "1.0.2"
+    released: "2026-12-19"
     notes: |-
       • Fixed co-op characters and gear carrying over into single-player.
       • Fixed players briefly appearing in the wrong spot when joining or teleporting.
@@ -21,7 +22,7 @@ releases:
   <title>{{ page.title }} – {{ site.name }}</title>
   <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}{{ page.url }}tower-beach.webp">
   <meta name="theme-color" content="#0b0909">
-  <link rel="stylesheet" href="coop.css?v=3">
+  <link rel="stylesheet" href="coop.css?v=4">
 </head>
 <body>
   <a class="back" href="../"><span aria-hidden="true">←</span> Projects</a>
@@ -43,7 +44,12 @@ releases:
       </a>
       {% endfor %}
     </div>
-    <p class="build">current build: <strong>{{ page.build }}</strong></p>
+    <p class="build">
+      <span>current build: <strong>{{ page.build }}</strong></span>
+      {% if page.releases.first.released %}
+      <span>updated <time datetime="{{ page.releases.first.released }}">{{ page.releases.first.released | date: "%b %d, %Y" }}</time></span>
+      {% endif %}
+    </p>
     <p class="note">Requires the PC release of the game (Ubisoft Connect / Steam). Setup instructions are in the ZIP.</p>
     <section>
       <h2>Changelog</h2>
