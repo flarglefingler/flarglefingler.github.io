@@ -1,8 +1,28 @@
 ---
 title: ZOMBI Co-op
 excerpt: Play the ZOMBI campaign with up to four players. Download the co-op mod for Windows or macOS.
-build: "2AA955ABE36BB3B9"
+build: "34C552E4293B8DC1"
 releases:
+  - version: "1.0.3"
+    released: "2026-12-20"
+    sections:
+      - title: Looting
+        changes:
+          - "Fixed getting stuck kneeling over a zombie when an attack interrupts looting."
+          - "If the loot screen never opens, you’ll stand back up after three seconds. Both fixes work in solo and co-op."
+      - title: Co-op travel
+        changes:
+          - "Guests can use sewers to fast travel with the group."
+          - "Guests can open loading doors even when the host is far away."
+          - "Players wait for each other to load before moving on. Skipping a cutscene should no longer freeze guests."
+      - title: Zombies
+        changes:
+          - "Dead zombies no longer turn your crosshair red or show up on the minimap when you’re a guest."
+          - "Explosive zombies stop hissing after they die on the guest’s side."
+      - title: Other fixes
+        changes:
+          - "Fixed a possible crash when landing at the bottom of the chute in Raven’s Flat."
+          - "Fixed the minimap sometimes disappearing when joining a game in progress."
   - version: "1.0.2"
     released: "2026-12-19"
     notes: |-
@@ -22,7 +42,7 @@ releases:
   <title>{{ page.title }} – {{ site.name }}</title>
   <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}{{ page.url }}tower-beach.webp">
   <meta name="theme-color" content="#0b0909">
-  <link rel="stylesheet" href="coop.css?v=4">
+  <link rel="stylesheet" href="coop.css?v=5">
 </head>
 <body>
   <a class="back" href="../"><span aria-hidden="true">←</span> Projects</a>
@@ -58,7 +78,18 @@ releases:
       <dialog id="release-{{ forloop.index }}" aria-labelledby="release-title-{{ forloop.index }}">
         <form method="dialog"><button aria-label="Close changelog" autofocus>×</button></form>
         <h3 id="release-title-{{ forloop.index }}">{{ release.version }}</h3>
+        {% if release.sections %}
+        {% for section in release.sections %}
+        <h4>{{ section.title | escape }}</h4>
+        <ul>
+          {% for change in section.changes %}
+          <li>{{ change | escape }}</li>
+          {% endfor %}
+        </ul>
+        {% endfor %}
+        {% else %}
         <p>{{ release.notes | escape | newline_to_br }}</p>
+        {% endif %}
       </dialog>
       {% endfor %}
     </section>

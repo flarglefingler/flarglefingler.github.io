@@ -81,7 +81,10 @@ button { cursor: pointer; border: 0; background: none; font: inherit; padding: 0
 .view { color: #fff; text-decoration: underline; text-underline-offset: 4px; font-weight: 550; padding-block: 8px; }
 .view:hover { text-decoration-thickness: 2px; }
 dialog {
-  width: min(420px, 88vw);
+  width: min(520px, 90vw);
+  max-height: 82vh;
+  overflow-y: auto;
+  text-align: left;
   padding: 0 28px 32px;
   border: 1px solid #ffffff38;
   border-radius: 8px;
@@ -91,6 +94,9 @@ dialog {
 }
 dialog::backdrop { background: #050405b8; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 dialog h3 { text-align: center; margin: 0; padding: 21px 0; border-bottom: 1px solid #ffffff30; font: bold 21px ui-monospace, Menlo, monospace; }
+dialog h4 { margin: 20px 0 6px; font-size: 18px; }
+dialog ul { margin: 0; padding-left: 20px; color: #e4dfdc; }
+dialog li + li { margin-top: 6px; }
 dialog p { font-size: 17px; margin-top: 24px; }
 dialog button { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; font-size: 26px; border-radius: 4px; }
 dialog button:hover { background: #ffffff14; }
